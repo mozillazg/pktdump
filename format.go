@@ -128,7 +128,7 @@ func (f *Formatter) formatPacketTCP(packet *gopacket.Packet, tcp *layers.TCP, sr
 
 	var haveAppHeader bool
 	httpHeader := f.formatHttp(tcp)
-	tlsHeader := f.formatTls(packet, tcp, length)
+	tlsHeader := f.formatTls(tcp)
 	if len(httpHeader) > 0 || len(tlsHeader) > 0 {
 		haveAppHeader = true
 	}
