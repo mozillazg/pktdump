@@ -25,7 +25,11 @@ func (f *Formatter) formatTls(packet *gopacket.Packet, tcp *layers.TCP, length i
 		th = &handshake.TLSRecordHeader
 		switch handshake.HandshakeType {
 		case layers.TLSHandshakeClientHello:
-			hts = append(hts, fmt.Sprintf("%s (SNI=%s)", handshake.HandshakeType, handshake.ClientHello.SNI))
+			if len(handshake.ClientHello.SNI) > 0 {
+				hts = append(hts, fmt.Sprintf("%s (SNI=%s)", handshake.HandshakeType, handshake.ClientHello.SNI))
+			} else {
+				hts = append(hts, handshake.HandshakeType.String())
+			}
 		case layers.TLSHandshakeServerHello:
 			hts = append(hts, handshake.HandshakeType.String())
 			if len(handshake.ServerHello.SupportedVersions) > 0 {
