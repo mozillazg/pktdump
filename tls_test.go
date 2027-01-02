@@ -32,7 +32,7 @@ func TestFormatTLSMalformedClientHello(t *testing.T) {
 		t.Fatal(err)
 	}
 	got := (&Formatter{}).formatTls(&layers.TCP{BaseLayer: layers.BaseLayer{Payload: payload}})
-	want := "SSLv3.0: Client Hello (SNI=)"
+	want := "SSLv3.0: Client Hello"
 	if got != want {
 		t.Fatalf("got %q, want %q", got, want)
 	}

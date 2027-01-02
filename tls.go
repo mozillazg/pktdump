@@ -41,7 +41,11 @@ func (f *Formatter) formatTls(tcp *layers.TCP) string {
 	for _, handshake := range handshakes {
 		switch handshake.handshakeType {
 		case tlsHandshakeClientHello:
-			hts = append(hts, fmt.Sprintf("Client Hello (SNI=%s)", handshake.sni))
+			if len(handshake.sni) > 0 {
+				hts = append(hts, fmt.Sprintf("Client Hello (SNI=%s)", handshake.sni))
+			} else {
+				hts = append(hts, "Client Hello")
+			}
 		case tlsHandshakeServerHello:
 			hts = append(hts, "Server Hello")
 			if len(handshake.supported) > 0 {
